@@ -1,0 +1,9 @@
+---
+deployment:
+  tasks:
+    - export LIVE=/home/regmipra/lungcancer.regmicode.com
+    - export VENV=/home/regmipra/virtualenv/lungcancer.regmicode.com/3.11/bin/activate
+    - git archive --format=tar HEAD | tar -x -C $LIVE --exclude=.github --exclude=.cpanel.yml
+    - cd $LIVE && . $VENV && pip install -q -r requirements.txt && python manage.py migrate --noinput && python manage.py collectstatic --noinput
+    - mkdir -p $LIVE/tmp && touch $LIVE/tmp/restart.txt
+    - cloudlinux-selector restart --json --interpreter python --app-root lungcancer.regmicode.com || true

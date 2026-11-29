@@ -166,3 +166,13 @@ Thumbs.db
 .env
 .env.local
 .env.production
+db.sqlite3-*
+tmp/
+public/
+error_log
+*.pyc
+.htaccess
+cgi-bin/
+.well-known/
+*.zip
+best_ResNet50.keras

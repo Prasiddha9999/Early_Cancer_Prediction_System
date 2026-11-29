@@ -9,6 +9,13 @@ from .forms import ImageUploadForm, ReportSearchForm
 from .models import PredictionResult
 from .ml_utils import predict_image, get_available_models, get_model_info
 
+
+os.environ["OMP_NUM_THREADS"] = "1"
+os.environ["TF_NUM_INTRAOP_THREADS"] = "1"
+os.environ["TF_NUM_INTEROP_THREADS"] = "1"
+os.environ["CUDA_VISIBLE_DEVICES"] = "-1"
+
+
 def home(request):
     """Home page with image upload form and report search"""
     upload_form = ImageUploadForm()
